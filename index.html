@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Calculadora JS</title>
+    <style>
+        .calculadora { max-width: 300px; margin: 0 auto; padding: 20px; border: 2px solid #ccc; }
+        input, button { margin: 5px; padding: 10px; }
+        .resultado { background: #f0f0f0; padding: 10px; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="calculadora">
+        <h2>Calculadora Simples</h2>
+        
+        <input type="number" id="numero1" placeholder="Primeiro número">
+        <input type="number" id="numero2" placeholder="Segundo número">
+        
+        <br>
+        <button onclick="somar()">Somar (+)</button>
+        <button onclick="subtrair()">Subtrair (-)</button>
+        <button onclick="multiplicar()">Multiplicar (×)</button>
+        <button onclick="dividir()">Dividir (÷)</button>
+        
+        <div class="resultado">
+            <h3>Resultado: <span id="resultado">0</span></h3>
+        </div>
+    </div>
+
+    <script>
+        function getNumeros() {
+            let num1 = parseFloat(document.getElementById("numero1").value) || 0;
+            let num2 = parseFloat(document.getElementById("numero2").value) || 0;
+            return [num1, num2];
+        }
+        
+        function somar() {
+            let [num1, num2] = getNumeros();
+            let resultado = num1 + num2;
+            document.getElementById("resultado").textContent = resultado;
+        }
+        
+        function subtrair() {
+            let [num1, num2] = getNumeros();
+            let resultado = num1 - num2;
+            document.getElementById("resultado").textContent = resultado;
+        }
+        
+        function multiplicar() {
+            let [num1, num2] = getNumeros();
+            let resultado = num1 * num2;
+            document.getElementById("resultado").textContent = resultado;
+        }
+        
+        function dividir() {
+            let [num1, num2] = getNumeros();
+            if (num2 === 0) {
+                alert("Erro: Não é possível dividir por zero!");
+                return;
+            }
+            let resultado = num1 / num2;
+            document.getElementById("resultado").textContent = resultado;
+        }
+    </script>
+</body>
+</html>
